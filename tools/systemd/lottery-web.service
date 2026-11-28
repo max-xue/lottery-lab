@@ -1,0 +1,26 @@
+[Unit]
+Description=彩票台 Web 服务
+Documentation=file://%h/lottery/README.md
+
+# 装法：
+#   把 User= 和 WorkingDirectory= 改成你的用户名 / 仓库实际路径，然后：
+#   sudo cp tools/systemd/lottery-web.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now lottery-web
+#
+# %h 是 User= 那个用户的家目录，所以 User 必须改，否则 %h 会变成 /root。
+# 仓库内自带的 .venv 一般就够用；用别的虚拟环境就取消注释这一行：
+# Environment=LOTTERY_VENV=/path/to/venv
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=%h/lottery
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/lottery/web/run.sh 127.0.0.1 8767
+Restart=always
+RestartSec=3
+StandardOutput=append:%h/lottery-web.log
+StandardError=append:%h/lottery-web.log
+
+[Install]
+WantedBy=multi-user.target

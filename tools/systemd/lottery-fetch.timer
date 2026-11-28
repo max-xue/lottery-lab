@@ -1,0 +1,14 @@
+[Unit]
+Description=彩票台：每天定时抓取开奖数据
+Documentation=file://%h/lottery/README.md
+
+[Timer]
+# 每天 22:10 —— 各彩种最晚 21:30 开奖，留足缓冲
+OnCalendar=*-*-* 22:10:00
+# 若那一刻机器关机/休眠错过了，开机后补跑一次
+Persistent=true
+# 首次启动时如果已经过了今天 22:10，不要立刻补跑（避免装机当天多抓一次）
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

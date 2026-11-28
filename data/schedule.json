@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "mode": "daily_at",
+  "daily_at": "22:10",
+  "interval_minutes": 1440,
+  "count": 120,
+  "run_on_start": false
+}

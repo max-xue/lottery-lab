@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>彩票台</title>
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/style.css?v=20261112b">
+</head>
+<body>
+<div class="viz-root">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand">彩票台</div>
+    <nav class="sidebar__nav" id="nav"></nav>
+  </aside>
+
+  <div class="shell">
+    <div class="subbar" id="nav-sub"></div>
+    <main class="view" id="view">
+      <div class="loading">载入中…</div>
+    </main>
+    <div class="sourcewarn-box" id="source-warn" hidden></div>
+    <footer class="foot">
+      <span id="foot-meta">—</span>
+    </footer>
+  </div>
+
+  <nav class="navtabs" id="nav-tabs"></nav>
+
+  <div class="sidebar__right" id="sidebar-tools">
+    <button id="btn-theme" class="iconbtn" type="button" aria-label="切换主题">◐</button>
+  </div>
+
+</div>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<script src="static/app.js?v=20261112b"></script>
+</body>
+</html>

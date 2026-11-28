@@ -1,0 +1,17 @@
+[Unit]
+Description=彩票台：抓取各彩种开奖数据
+Documentation=file://%h/lottery/README.md
+
+# 装法（先确认仓库放在 ~/lottery，否则把 %h/lottery 换成实际路径）：
+#   sudo cp tools/systemd/lottery-fetch.{service,timer} /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now lottery-fetch.timer
+#
+# 注意：这是**备用**方案。彩票台的抓取调度默认跑在 Web 服务里
+# （scheduler.py 随 FastAPI 的 startup 起线程），服务活着就有定时抓取。
+# 只有在「不跑 Web 服务、也想定时抓」时才用这两个 unit。
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/lottery
+ExecStart=%h/lottery/tools/fetch-cron.sh
+TimeoutStartSec=600

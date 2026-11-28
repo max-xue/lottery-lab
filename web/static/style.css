@@ -1,0 +1,510 @@
+/* 彩票台 · 样式
+ *
+ * 观感：
+ *   浅色/深色双主题、卡片化、左侧树 + 底部 tab（手机端）。
+ * 变量集中在 :root，换主题只改 dataset。
+ */
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --text: #1a1d21;
+  --muted: #6b7280;
+  --line: #e3e6ea;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --ok: #15803d;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+}
+
+[data-theme="dark"] {
+  --bg: #111418;
+  --surface: #191d23;
+  --surface-2: #20262e;
+  --text: #e6e9ed;
+  --muted: #9aa3ae;
+  --line: #2b323b;
+  --accent: #60a5fa;
+  --accent-soft: #1e3a5f;
+  --warn: #fbbf24;
+  --warn-bg: #3b2f0d;
+  --ok: #4ade80;
+  --shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.viz-root {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 100vh;
+}
+
+/* ── 左侧栏 ── */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar__brand {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 0 18px 14px;
+  letter-spacing: .5px;
+}
+
+.navgroup { margin-bottom: 14px; }
+
+.navgroup__title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  padding: 6px 18px;
+}
+
+.navitem {
+  display: block;
+  padding: 8px 18px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  border-left: 3px solid transparent;
+}
+.navitem:hover { background: var(--surface-2); }
+.navitem.is-active {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+/* ── 主区域 ── */
+.shell { display: flex; flex-direction: column; min-width: 0; }
+
+/* 二级菜单只在手机端出现；桌面端由左侧栏承担 */
+.subbar { display: none; }
+
+.view {
+  flex: 1;
+  padding: 20px 24px 40px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.pagehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.pagehead h1 { font-size: 22px; margin: 0; }
+
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+/* ── 卡片 ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.card.sub { margin: 0; }
+.card.warn { background: var(--warn-bg); border-color: var(--warn); }
+.card.warn h3 { color: var(--warn); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 13.5px;
+}
+.kv span { color: var(--muted); }
+.kv b { font-weight: 600; }
+
+.big { font-size: 20px; font-weight: 700; margin: 4px 0; }
+.numbers {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 15px;
+  letter-spacing: .5px;
+  margin: 6px 0;
+}
+
+/* ── 号码 / 标签 ── */
+.tickets { display: grid; gap: 10px; }
+.ticket {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.ticket__num {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 15.5px;
+  letter-spacing: .6px;
+  margin-bottom: 6px;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* 今日推荐：号码靠左，自选按钮贴最右 */
+.ticket--row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.ticket__main { flex: 1; min-width: 0; }
+.pickbtn { flex: none; }
+
+/* 中奖结果徽标 */
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pill--wait {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pill--win {
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 600;
+}
+.table tr.is-win td {
+  background: var(--warn-bg);
+}
+
+/* ── 我的选号：卡片列表 ──
+ * 原来的 7 列表格在窄屏必然横向溢出，出来一条滚动条。
+ * 改成每条一卡：号码换行、开奖号码和我的号码逐球对齐，
+ * 不中奖也能看出差在哪几个球。 */
+.picks { display: grid; gap: 10px; }
+.pick {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  background: var(--surface-2);
+}
+.pick.is-win { background: var(--warn-bg); border-color: var(--warn); }
+.pick__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.pick__lot { font-weight: 600; font-size: 14px; }
+.pick__time { font-variant-numeric: tabular-nums; }
+.pick__head .pill { margin-left: auto; }
+.pick__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 5px;
+}
+.pick__tag {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 7px;
+  line-height: 1.5;
+}
+.balls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.ball {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  min-width: 26px;
+  text-align: center;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.ball--hit {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  color: var(--warn);
+  font-weight: 600;
+}
+.ballsep { color: var(--muted); padding: 0 2px; }
+.pick__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+/* ── 表格 ──
+ * 横向滚动条只在真的溢出时才出现，且做细、做淡：
+ * 默认那条灰色粗滚动槽太抢眼，页面底部像多了一个框。 */
+.tablewrap {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.tablewrap::-webkit-scrollbar { height: 6px; }
+.tablewrap::-webkit-scrollbar-track { background: transparent; }
+.tablewrap::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.table th, .table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.table td.num {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: .3px;
+  /* 号码列允许换行：快乐8 一期 20 个号，nowrap 会把表格撑出横向滚动条 */
+  white-space: normal;
+}
+.table tr.is-flag td {
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* ── 频次热力 ── */
+.heat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.heat__cell {
+  background: color-mix(in srgb, var(--accent) var(--i, 0%), var(--surface-2));
+  border-radius: 6px;
+  padding: 6px 2px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.heat__cell span { font-weight: 600; font-size: 13px; }
+.heat__cell small { color: var(--muted); font-size: 10.5px; }
+
+/* ── 表单 ── */
+.input, .select {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 14px;
+  min-width: 0;
+}
+.input { width: 110px; }
+.select { min-width: 150px; }
+
+.formrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.formrow label { color: var(--muted); font-size: 13px; }
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.small { padding: 4px 10px; font-size: 12.5px; }
+
+pre {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  overflow-x: auto;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.judge { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+
+/* ── 页脚 ── */
+.foot {
+  padding: 10px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ── 右侧工具 / 手机 tab ── */
+.sidebar__right {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+}
+.iconbtn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.navtabs { display: none; }
+
+.loading { color: var(--muted); padding: 20px 0; }
+
+.tooltip { position: absolute; display: none; }
+
+/* ── 手机端 ── */
+@media (max-width: 720px) {
+  .viz-root { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .view { padding: 14px 14px 72px; }
+
+  /* 二级菜单：一级分组交给底部 tab，组内页面放顶部横排。 */
+  .subbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: auto;
+    padding: 8px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 15;
+  }
+  .subbar::-webkit-scrollbar { display: none; }
+  .subchip {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .subchip[aria-current="page"] {
+    background: var(--accent-soft);
+    border-color: transparent;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .grid, .grid2 { grid-template-columns: 1fr; }
+  /* 窄屏下表格收紧，绝大多数表就不用横向滚了 */
+  .table { font-size: 12.5px; }
+  .table th, .table td { padding: 6px 7px; }
+  .table th { font-size: 11px; }
+  .navtabs {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    z-index: 10;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .navtabs::-webkit-scrollbar { display: none; }
+  .navtab {
+    flex: 1 0 auto;
+    padding: 11px 14px;
+    text-align: center;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .navtab[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* 主题按钮挪到底栏最右边，别再压住顶部的二级菜单 */
+  .navtabs .sidebar__right {
+    position: static;
+    margin-left: auto;
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding-left: 4px;
+  }
+}

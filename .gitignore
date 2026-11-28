@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行时数据：历史开奖随时能重抓（tools/fetch.py），不入库
+data/draws/
+data/picks.json
+data/fetch_state.json
+data/fetch.log
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.swp
