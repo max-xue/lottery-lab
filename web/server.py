@@ -20,6 +20,7 @@
 需要外部访问请套一层带鉴权的反向代理（或只在本机 / 内网使用）。
 """
 import json
+import os
 import sys
 import threading
 from datetime import datetime
@@ -32,6 +33,9 @@ from fastapi.staticfiles import StaticFiles
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_DIR = ROOT / "tools"
 DATA = ROOT / "data"
+# 页面上提示「怎么抓数据」用的命令行。默认按独立仓库（应用根 = 仓库根）算；
+# 嵌在别的仓库里时用 LOTTERY_FETCH_CMD 覆盖成正确的相对路径。
+FETCH_CMD = os.environ.get("LOTTERY_FETCH_CMD", "python3 tools/fetch.py")
 DRAWS = DATA / "draws"
 WEB = Path(__file__).resolve().parent
 
@@ -192,6 +196,7 @@ def api_meta():
             "jackpot": lot["jackpot"],
             "predictability": lot["predictability"],
             "note": lot["note"],
+            "fetch_cmd": FETCH_CMD,
             "draw_count": len(draws),
             "latest": latest,
         })
@@ -209,7 +214,7 @@ def api_draws(lottery: str = "ssq", limit: int = 100):
     draws = load_draws(lottery)
     if not draws:
         return {"lottery": lottery, "draws": [], "stats": None,
-                "hint": f"还没有数据，先跑 tools/fetch.py {lottery}"}
+                "hint": f"还没有数据，先跑 {FETCH_CMD} {lottery}"}
     recent = draws[-limit:][::-1]
     stats = features.summarize(draws, lottery)
     return {"lottery": lottery, "draws": recent, "total": len(draws), "stats": stats}

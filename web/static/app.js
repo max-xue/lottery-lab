@@ -176,7 +176,7 @@ async function viewDashboard() {
     view.append(el("div", { class: "card warn" },
       el("h3", null, `${lot.name} 还没有历史数据`),
       el("p", null, "先在终端跑："),
-      el("pre", null, `python3 tools/fetch.py ${lot.id} --count 300`),
+      el("pre", null, `${META.fetch_cmd} ${lot.id} --count 300`),
     ));
     return;
   }
