@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>彩票台</title>
+<script>
+/* 在样式表加载前先定主题和底色，避免从入口页跳进来时闪一下白屏。
+   app.js 启动后会再做一次同样的设置，两边读的是同一个 localStorage key。 */
+(function () {
+  var t = localStorage.getItem("lottery.theme") || "light";
+  var root = document.documentElement;
+  root.dataset.theme = t;
+  root.style.colorScheme = t;
+  root.style.background = t === "dark" ? "#111418" : "#f6f7f9";
+  root.style.color = t === "dark" ? "#e6e9ed" : "#1a1d21";
+})();
+</script>
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/style.css?v=20261112b">
 </head>
